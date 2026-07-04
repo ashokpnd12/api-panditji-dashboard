@@ -1,0 +1,123 @@
+<div class="crud-page">
+  <section class="crud-form">
+    <h2>Create Panditji</h2>
+
+    <form (ngSubmit)="createRecord()" #createForm="ngForm">
+      <div class="form-group">
+        <label for="name">Name</label>
+        <input id="name" name="name" type="text" [(ngModel)]="name" required />
+      </div>
+
+      <div class="form-group">
+        <label for="experience">Experience</label>
+        <input id="experience" name="experience" type="number" [(ngModel)]="experience" required />
+      </div>
+
+      <div class="form-group">
+        <label for="mobileNumber">Mobile Number</label>
+        <input id="mobileNumber" name="mobileNumber" type="text" [(ngModel)]="mobileNumber" required />
+      </div>
+
+      <div class="form-group">
+        <label for="address">Address</label>
+        <textarea id="address" name="address" [(ngModel)]="address" rows="3" required></textarea>
+      </div>
+
+      <p class="success-message" *ngIf="createSuccess">{{ createSuccess }}</p>
+      <p class="error-message" *ngIf="createError">{{ createError }}</p>
+
+      <button type="submit" [disabled]="!createForm.form.valid || isCreating">
+        {{ isCreating ? 'Saving...' : 'Create' }}
+      </button>
+    </form>
+  </section>
+
+  <section class="crud-form" *ngIf="selectedItem">
+    <h2>Edit Record</h2>
+
+    <form (ngSubmit)="updateRecord()" #editForm="ngForm">
+      <div class="form-group">
+        <label for="edit_name">Name</label>
+        <input
+          id="edit_name"
+          name="edit_name"
+          type="text"
+          [(ngModel)]="selectedItemCopy.name"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="edit_experience">Experience</label>
+        <input
+          id="edit_experience"
+          name="edit_experience"
+          type="number"
+          [(ngModel)]="selectedItemCopy.experience"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="edit_mobileNumber">Mobile Number</label>
+        <input
+          id="edit_mobileNumber"
+          name="edit_mobileNumber"
+          type="text"
+          [(ngModel)]="selectedItemCopy.mobileNumber"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="edit_address">Address</label>
+        <textarea
+          id="edit_address"
+          name="edit_address"
+          [(ngModel)]="selectedItemCopy.address"
+          rows="3"
+          required
+        ></textarea>
+      </div>
+
+      <p class="success-message" *ngIf="updateSuccess">{{ updateSuccess }}</p>
+      <p class="error-message" *ngIf="updateError">{{ updateError }}</p>
+
+      <button type="submit" [disabled]="isUpdating">
+        {{ isUpdating ? 'Updating...' : 'Update' }}
+      </button>
+      <button type="button" (click)="cancelEdit()">Cancel</button>
+    </form>
+  </section>
+
+  <section class="data-grid">
+    <h2>Panditji Details</h2>
+
+    <div *ngIf="isLoading">Loading data...</div>
+    <div class="error-message" *ngIf="errorMessage">{{ errorMessage }}</div>
+
+    <table *ngIf="!isLoading && items.length > 0 && columns.length > 0">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th *ngFor="let key of columns">{{ key }}</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of items; let i = index">
+          <td>{{ i + 1 }}</td>
+          <td *ngFor="let key of columns">{{ item[key] }}</td>
+          <td>
+            <button type="button" (click)="editItem(item)">Edit</button>
+            <button type="button" (click)="deleteRecord(item)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div *ngIf="!isLoading && items.length === 0 && !errorMessage">
+      No records found.
+    </div>
+  </section>
+</div>

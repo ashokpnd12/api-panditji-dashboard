@@ -4,9 +4,9 @@ import { RouterOutlet } from '@angular/router';
 @Component({
   selector: 'app-root',
   imports: [RouterOutlet],
-  templateUrl: './app.html',
-  styleUrl: './app.css'
+  template: '<router-outlet />',
+  styleUrl: './app.scss'
 })
 export class App {
-  protected readonly title = signal('api-panditji-dashboard');
+  protected readonly title = signal('angular-crud');
 }
