@@ -8,7 +8,7 @@ import { LoginRequest, LoginResponse, ApiResponse } from '../models/auth.model';
   providedIn: 'root'
 })
 export class Panditji {
-  private baseUrl = '/api';
+  private baseUrl = 'http://52.71.203.176:5000/api';
   private tokenKey = 'auth_token';
   private isAuthenticatedSubject = new BehaviorSubject<boolean>(this.hasToken());
 
